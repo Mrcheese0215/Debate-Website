@@ -10,15 +10,18 @@ const Navbar = () => {
     return (
         <div className="fixed top-0 left-0 z-50 min-w-full h-20 flex justify-center items-center p-2 mt-2">
             <div className="w-full h-full bg-gray-400/50 shadow-lg text-black rounded-lg flex items-center flex-row justify-around">
-                <div>
+                <Link 
+                    href="/"   
+                    className=""
+                >
                     Home
-                </div>
-                <div>
+                </Link>
+                <Link href="/Club">
                     Our Club/Rules
-                </div>
-                <div>
+                </Link>
+                <Link href="/Calendar">
                     Calendar
-                </div>
+                </Link>
                 <div>
                     Tournaments
                 </div>

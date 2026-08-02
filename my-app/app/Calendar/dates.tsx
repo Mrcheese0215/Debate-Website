@@ -1,7 +1,6 @@
-'use cient';
+'use client';
 
 import { useMemo } from 'react';
-import DateConstraints from '@/app/Calendar/page'
 import { Weekday } from 'react-day-picker';
 
 interface DateConstraints {
@@ -21,7 +20,7 @@ export const TheWholeThing : DateConstraints[] = [];
     for (
         let currentDate = startDate;
         currentDate <= endDate;
-        currentDate = new Date(currentDate.getDate() + 1)
+        currentDate.setDate(currentDate.getDate() + 1)
     ) {
         TheWholeThing.push({
             day: currentDate.getDate(),
