@@ -1,18 +1,12 @@
 'use client';
 
-import { useMemo } from 'react';
-import { Weekday } from 'react-day-picker';
-
 interface DateConstraints {
-    day: number,
-    month: number,
-    year: number,
-    weekday: number,
+    day: Date,
     events: string[]
 };
 
 export const TheWholeThing : DateConstraints[] = [];
-    const startDate = new Date();
+    const startDate = new Date(2026, 7, 1);
 
     const endDate = new Date();
     endDate.setMonth(endDate.getMonth() + 1);
@@ -23,12 +17,10 @@ export const TheWholeThing : DateConstraints[] = [];
         currentDate.setDate(currentDate.getDate() + 1)
     ) {
         TheWholeThing.push({
-            day: currentDate.getDate(),
-            month: currentDate.getMonth(),
-            year: currentDate.getFullYear(),
-            weekday: currentDate.getDay(),
+            day: new Date(currentDate),
             events: []
         });
+        console.log(currentDate);
     }
 
 

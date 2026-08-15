@@ -8,22 +8,42 @@ import { TheWholeThing } from './dates';
 export default function Calendar() {
 
 
-    
+
+
     const [CalendarYear, setCalendarYear] = useState(2026)
-    const [CalendarMonth, setCalendarMonth] = useState(9)
+    const [CalendarMonth, setCalendarMonth] = useState(7)
+
 
     return (
-        <div className="bg-white w-screen h-screen flex items-center justify-center pt-20">
-            <div className="bg-blue-200 w-5/6 h-5/6">
-                Test
-                {TheWholeThing.filter(date => date.year === CalendarYear && date.month === CalendarMonth).map((date, index) => (
-                    <div key={index} className="bg-green-100 h-10 w-10">
-                        {date.day}
-                    </div>
-                ))}
+        <div className="bg-white w-screen h-full pt-20">
+            <button
+                className="bg-red-100 w-screen h-1/3 flex justify-center items-center text-black"
+                onClick={() => setCalendarMonth(CalendarMonth+1)}
+            >
+                Next
+            </button>
+            <button
+                className="bg-red-100 w-screen h-1/3 flex justify-center items-center text-black"
+                onClick={() => setCalendarMonth(CalendarMonth-1)}
+            >
+                Previous
+            </button>
+            <div className="w-screen h-screen flex items-center justify-center">
+                <div className="bg-blue-200 w-5/6 h-full grid grid-cols-7">
+                    {TheWholeThing.filter(date => date.day.getFullYear() === CalendarYear && date.day.getMonth() === CalendarMonth).map((date, index) => (
+                        <div key={index} className={`bg-green-100 h-full w-full flex justify-center items-center text-black col-start-${date.day.getDay() + 1}`}>
+                            <div className="bg-red-100 w-9/10 h-9/10 rounded-2xl p-2">
+                                {date.day.getDate()}
+                            </div>
+                        </div>
+                    ))}
+                </div>
             </div>
+            
         </div>
     );
+
+
 }
 
 
