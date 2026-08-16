@@ -8,7 +8,7 @@ interface DateConstraints {
 export const TheWholeThing : DateConstraints[] = [];
     const startDate = new Date(2026, 7, 1);
 
-    const endDate = new Date();
+    const endDate = new Date(2026, 7, 31);
     endDate.setMonth(endDate.getMonth() + 1);
 
     for (
