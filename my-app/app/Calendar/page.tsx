@@ -2,17 +2,41 @@
 import { useState } from 'react'
 
 import { TheWholeThing } from './dates';
+import { collection, addDoc } from '@firebase/firestore';
+import { db } from '@/firebase';
+import { error } from 'node:console';
 
-
+interface test {
+    name: string,
+    event: string
+}
 
 export default function Calendar() {
 
 
-
-
     const [CalendarYear, setCalendarYear] = useState(2026)
     const [CalendarMonth, setCalendarMonth] = useState(7)
+    const [otherTest, setOtherTest] = useState<test>(
+        {
+            name:"hzxyhn",
+            event:"ghtdxnyfhc"
+        }
+    )
 
+
+    const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+        e.preventDefault();
+
+        alert("it did stufffff");
+
+        try {
+            await addDoc(collection(db, 'test'), otherTest);
+            alert("Uploaded");
+        } catch (error) {
+            console.error("Error adding document: ", error);
+            alert("everybody panic");
+        };
+    };
 
     return (
         <div className="bg-white w-screen h-full pt-20">
@@ -28,6 +52,22 @@ export default function Calendar() {
             >
                 Previous
             </button>
+            <form
+                onSubmit={handleSubmit}
+                onKeyDown={(e) => {
+                    if (e.key === "Enter") e.preventDefault();
+                }}
+            >
+                <div>
+                    The form woah
+                </div>
+                <button
+                    type="submit"
+                    className="text-black"
+                >
+                    the button
+                </button>
+            </form>
             <div className="w-screen h-screen flex items-center justify-center">
                 <div className="bg-blue-200 w-5/6 h-full grid grid-cols-7">
                     {TheWholeThing.filter(date => date.day.getFullYear() === CalendarYear && date.day.getMonth() === CalendarMonth).map((date, index) => (
