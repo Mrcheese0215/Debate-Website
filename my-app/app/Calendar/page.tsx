@@ -1,12 +1,10 @@
 'use client';
-import { useState } from 'react'
+import React from "react";
 
-import { TheWholeThing } from './dates';
-import { collection, addDoc } from '@firebase/firestore';
+import { collection, addDoc, query, where, getDocs, DocumentData } from '@firebase/firestore';
 import { db } from '@/firebase';
 import { error } from 'node:console';
 import { toQueryRef } from 'firebase/data-connect';
-import React from "react";
 import { HiMiniXCircle, HiMiniCheckCircle} from "react-icons/hi2";
 
 interface tournament {
@@ -19,28 +17,89 @@ interface tournament {
     other?: string;
 }
 
-const tournamentData : tournament[] = [
-    {
-        startDate: new Date(2026, 10, 6),
-        endDate: new Date(2026, 10, 7),
-        name: "Benton High School Rhetoric Open",
-        locationVar: "Lee's Summit North",
-        locationNovice: "Lee's Summit West",
-        confirmed: true
-    },
-    {
+interface tournamentSubmit {
+    startDate: String;
+    endDate?: String;
+    name?: string;
+    locationVar?: string;
+    locationNovice?: string;
+    confirmed: boolean;
+    other?: string;
+}
+
+
+/*/{
         startDate: new Date(2026, 10, 13),
         locationVar: "Rockhurst",
         locationNovice: "Pembroke Hill",
         confirmed: false,
         other: "Friday is IE's, Saturday is Debate"
-    }
-    
-]
+    }/*/
 
-const sortedTournamentData = tournamentData.slice().sort((a,b) => a.startDate.getTime() - b.startDate.getTime());
+
+
+function parseTournamentData(data : DocumentData): tournament {
+    return {
+        ...data,
+        startDate: new Date(data.startDate),
+        endDate: new Date(data.endDate ?? ""),        
+        name: String(data.name ?? ""),
+        locationVar: String(data.locationVar ?? ""),
+        locationNovice: String(data.locationNovice ?? ""),        
+        confirmed: Boolean(data.confirmed),
+        other: String(data.other ?? "")
+    };
+}
 
 export default function Calendar() {
+
+    const [tournamentData, setTournamentData] = React.useState<tournament[]>([]);
+
+    const [test, setTest] = React.useState<tournamentSubmit>({
+                startDate: (new Date(2026, 10, 13)).toDateString(),
+                locationVar: "Rockhurst",
+                locationNovice: "Pembroke Hill",
+                confirmed: false,
+                other: "Friday is IE's, Saturday is Debate"
+    })
+
+
+    const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+        e.preventDefault();
+    
+        alert("it did stufffff");
+    
+        try {
+            await addDoc(collection(db, 'test'), test);
+            alert("Uploaded");
+        } catch (error) {
+            console.error("Error adding document: ", error);
+            alert("everybody panic");
+        };
+    };
+    
+    const pullData = async () => {
+        const tournamentSnapshot = await getDocs(collection(db, "test"));
+        const Tournaments: tournament[] = [];
+        tournamentSnapshot.forEach((doc) => {
+            Tournaments.push(parseTournamentData(doc.data()));
+        })
+
+        return {Tournaments};
+    };
+
+
+    React.useEffect(() => {
+        const fetchData = async () => {
+            const TournamentDocData = await pullData();
+
+            const sortedTournamentData = TournamentDocData.Tournaments.slice().sort((a,b) => a.startDate.getTime() - b.startDate.getTime());
+            
+            setTournamentData(sortedTournamentData);
+        };
+
+        fetchData();
+    })
 
 
     return (
@@ -65,7 +124,7 @@ export default function Calendar() {
             </div>
             <div className='w-full h-[75vh] bg-white flex justify-center p-10'>
                 <div className="bg-green-100 h-full w-full rounded-4xl border-2 border-black overflow-y-scroll p-6">
-                    {sortedTournamentData.map((tournament, index) => (
+                    {tournamentData.map((tournament, index) => (
                         <div
                             key={index}
                             className="w-full bg-gray-200 rounded-2xl p-2 m-2 shadow-lg"
@@ -112,6 +171,18 @@ export default function Calendar() {
                         </div>
                     ))}
                 </div>
+            </div>
+            <div>
+                <form
+                    onSubmit={handleSubmit}
+                >
+                    <button
+                        type="submit"
+                        className=''
+                    >
+                        submit
+                    </button>
+                </form>
             </div>
         </div>
     );
