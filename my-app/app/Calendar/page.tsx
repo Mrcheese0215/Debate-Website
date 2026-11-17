@@ -17,16 +17,6 @@ interface tournament {
     other?: string;
 }
 
-interface tournamentSubmit {
-    startDate: String;
-    endDate?: String;
-    name?: string;
-    locationVar?: string;
-    locationNovice?: string;
-    confirmed: boolean;
-    other?: string;
-}
-
 
 /*/{
         startDate: new Date(2026, 10, 13),
@@ -55,34 +45,15 @@ export default function Calendar() {
 
     const [tournamentData, setTournamentData] = React.useState<tournament[]>([]);
 
-    const [test, setTest] = React.useState<tournamentSubmit>({
-                startDate: (new Date(2026, 10, 13)).toDateString(),
-                locationVar: "Rockhurst",
-                locationNovice: "Pembroke Hill",
-                confirmed: false,
-                other: "Friday is IE's, Saturday is Debate"
-    })
-
-
-    const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
-        e.preventDefault();
-    
-        alert("it did stufffff");
-    
-        try {
-            await addDoc(collection(db, 'test'), test);
-            alert("Uploaded");
-        } catch (error) {
-            console.error("Error adding document: ", error);
-            alert("everybody panic");
-        };
-    };
     
     const pullData = async () => {
-        const tournamentSnapshot = await getDocs(collection(db, "test"));
+        const tournamentSnapshot = await getDocs(collection(db, "Tournament Info"));
         const Tournaments: tournament[] = [];
         tournamentSnapshot.forEach((doc) => {
             Tournaments.push(parseTournamentData(doc.data()));
+        })
+        Tournaments.forEach(tournament => {
+            tournament.startDate.setDate(tournament.startDate.getDate() + 1)
         })
 
         return {Tournaments};
@@ -173,16 +144,18 @@ export default function Calendar() {
                 </div>
             </div>
             <div>
-                <form
-                    onSubmit={handleSubmit}
+                <iframe
+                    src="https://docs.google.com/forms/d/e/1FAIpQLSefJw0S8uqgKPT5v_-HKKg9MI3QzPNRnP9dZ9PBWXYPXHNYmA/viewform?usp=send_form&usp=embed_facebook"
+                    style={{
+                        border: "solid 1px #4CAF50",
+                        width: "100%",
+                        height: "100vh", 
+                    }}
+                    className="w-full h-auto border rounded-xl shadow-md"
+                    title="Staley Tournament Form"
                 >
-                    <button
-                        type="submit"
-                        className=''
-                    >
-                        submit
-                    </button>
-                </form>
+
+                </iframe>
             </div>
         </div>
     );

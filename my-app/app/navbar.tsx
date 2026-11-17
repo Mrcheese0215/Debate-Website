@@ -25,9 +25,9 @@ const Navbar = () => {
                 <div>
                     Tournaments
                 </div>
-                <div>
+                <Link href="/EventInfo">
                     Event Info
-                </div>
+                </Link>
             </div>
         </div>
     )
