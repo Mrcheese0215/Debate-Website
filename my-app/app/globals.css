@@ -2,7 +2,7 @@
 
 @layer components {
   .tooltip {
-    @apply absolute p-2 bg-gray-300 top-14 m-2 rounded-md text-black transition-all duration-200 scale-0;
+    @apply absolute w-auto p-2 bg-gray-300 top-14 m-2 rounded-md text-black font-mono font-bold min-w-max text-xs transition-all duration-200 scale-0;
   }
   .icon {
     @apply relative flex justify-center items-center h-12 p-3 mt-2 mb-2 shadow-lg bg-gray-800 text-gray-400 hover:text-gray-400 rounded-3xl hover:rounded-xl transition-all duration-300 ease-linear cursor-pointer;

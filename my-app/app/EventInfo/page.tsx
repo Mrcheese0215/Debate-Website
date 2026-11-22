@@ -1,5 +1,5 @@
 'use client'
-
+import Link from "next/link"
 
 
 
@@ -16,9 +16,12 @@ export default function EventInfo() {
                     IE Events
                 </h1>
                 <div className="grid grid-rows-2 grid-cols-4 gap-x-10 p-4 h-full w-full">
-                    <li className='w-full h-1/2 bg-blue-200 flex items-center justify-center text-black'>
+                    <Link 
+                        href="/EventInfo/IE/OO" 
+                        className='w-full h-1/2 bg-blue-200 flex items-center justify-center text-black'
+                    >
                         Test
-                    </li>
+                    </Link>
                     
                     
                 </div>

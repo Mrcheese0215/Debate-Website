@@ -22,9 +22,9 @@ const Navbar = () => {
                 <Link href="/Calendar">
                     Calendar
                 </Link>
-                <div>
+                <Link href="/Tournaments">
                     Tournaments
-                </div>
+                </Link>
                 <Link href="/EventInfo">
                     Event Info
                 </Link>

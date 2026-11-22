@@ -4,6 +4,8 @@ import React, { TextareaHTMLAttributes } from 'react';
 import { collection, addDoc, query, where, getDocs, DocumentData } from '@firebase/firestore';
 import { db } from '@/firebase';
 
+import { InfoData } from '@/app/page'
+
 interface tournamentSubmit {
     startDate: string;
     endDate?: string;
@@ -63,6 +65,40 @@ export default function Submit() {
         })
     };
 
+    const [InfoInput, setInfoInput] = React.useState<InfoData>({
+        title: "",
+        text: ""
+    })
+
+
+    const handleInfoSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+        e.preventDefault();
+
+        alert("it did stufffff");
+
+        try {
+            await addDoc(collection(db, 'General Info'), InfoInput);
+            alert("Uploaded");
+        } catch (error) {
+            console.error("Error adding document: ", error);
+            alert("everybody panic");
+        };
+
+        setInfoInput({
+            title: "",
+            text: ""
+        })
+    };
+
+    const handleInfoChange = (e : any) => {
+        const {name, value, type, checked} = e.target;
+
+        setInfoInput((prev) => ({
+            ...prev,
+            [name]: type === "checkbox" ? checked : value
+        }));
+    };
+
     return (
         <div className='h-full w-screen bg-white'>
             <div className='mt-25'>
@@ -93,7 +129,7 @@ export default function Submit() {
                         ></textarea>
                     </div>
                     <div className="shadow-lg p-2 m-5 rounded-lg text-black">
-                    <div>
+                        <div>
                             Location of Varsity Tournament (if there is one)
                         </div>
                         <textarea
@@ -133,6 +169,40 @@ export default function Submit() {
                             name="other"
                             value={tournamentInput.other}
                             onChange={handleChange}
+                            className='relative w-full h-1/6 bg-blue-100 m-2 text-black border-2 border-black'
+                        ></textarea>
+                    </div>
+                    <button
+                        type="submit"
+                        className='shadow-lg p-2 m-5 rounded-lg text-black'
+                    >
+                        submit
+                    </button>
+                </form>
+            </div>
+            <div className='mt-25'>
+                <form
+                    onSubmit={handleInfoSubmit}
+                    >
+                    <div className="shadow-lg p-2 m-5 rounded-lg text-black">
+                        <div>
+                            Title of notice
+                        </div>
+                        <textarea
+                            name="title"
+                            value={InfoInput.title}
+                            onChange={handleInfoChange}
+                            className='relative w-full h-1/6 bg-blue-100 m-2 text-black border-2 border-black'
+                        ></textarea>
+                    </div>
+                    <div className="shadow-lg p-2 m-5 rounded-lg text-black">
+                        <div>
+                            Text of notice
+                        </div>
+                        <textarea
+                            name="text"
+                            value={InfoInput.text}
+                            onChange={handleInfoChange}
                             className='relative w-full h-1/6 bg-blue-100 m-2 text-black border-2 border-black'
                         ></textarea>
                     </div>
