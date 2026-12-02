@@ -9,6 +9,7 @@ import { InfoData } from '@/app/page'
 interface tournamentSubmit {
     startDate: string;
     endDate?: string;
+    submitDate: string;
     name?: string;
     locationVar?: string;
     locationNovice?: string;
@@ -21,6 +22,7 @@ export default function Submit() {
     const [tournamentInput, setTournamentInput] = React.useState<tournamentSubmit>({
             startDate: "",
             endDate: "",
+            submitDate: "",
             name: "",
             locationVar: "",
             locationNovice: "",
@@ -57,6 +59,7 @@ export default function Submit() {
         setTournamentInput({
             startDate: "",
             endDate: "",
+            submitDate: "",
             name: "",
             locationVar: "",
             locationNovice: "",
@@ -113,6 +116,18 @@ export default function Submit() {
                             type='date'
                             name="startDate"
                             value={tournamentInput.startDate}
+                            onChange={handleChange}
+                        >
+                        </input>
+                    </div>
+                    <div className="shadow-lg p-2 m-5 rounded-lg text-black">
+                        <div className='mb-4'>
+                            When do you have to be signed up by to go
+                        </div>
+                        <input
+                            type='date'
+                            name="submitDate"
+                            value={tournamentInput.submitDate}
                             onChange={handleChange}
                         >
                         </input>

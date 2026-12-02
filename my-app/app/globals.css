@@ -7,6 +7,9 @@
   .icon {
     @apply relative flex justify-center items-center h-12 p-3 mt-2 mb-2 shadow-lg bg-gray-800 text-gray-400 hover:text-gray-400 rounded-3xl hover:rounded-xl transition-all duration-300 ease-linear cursor-pointer;
   }
+  .eventGrid {
+    @apply w-full h-full bg-gray-200 flex items-center justify-center text-black rounded-4xl shadow-lg transition-all duration-300 hover:bg-gray-300 hover:shadow-2xl
+  }
 }
 
 :root {

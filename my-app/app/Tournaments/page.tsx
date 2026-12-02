@@ -10,6 +10,7 @@ import { HiMiniXCircle, HiMiniCheckCircle} from "react-icons/hi2";
 interface tournament {
     startDate: Date;
     endDate?: Date;
+    submitDate?: Date;
     name?: string;
     locationVar?: string;
     locationNovice?: string;
@@ -32,7 +33,8 @@ function parseTournamentData(data : DocumentData): tournament {
     return {
         ...data,
         startDate: new Date(data.startDate),
-        endDate: new Date(data.endDate ?? ""),        
+        endDate: new Date(data.endDate ?? ""),
+        submitDate: new Date(data.submitDate ?? ""),        
         name: String(data.name ?? ""),
         locationVar: String(data.locationVar ?? ""),
         locationNovice: String(data.locationNovice ?? ""),        
@@ -52,7 +54,7 @@ export default function Tournaments() {
             Tournaments.push(parseTournamentData(doc.data()));
         })
         Tournaments.forEach(tournament => {
-            tournament.startDate.setDate(tournament.startDate.getDate() + 1)
+            tournament.startDate.setDate(tournament.startDate.getDate() + 1);
         })
 
         return {Tournaments};
@@ -124,6 +126,13 @@ export default function Tournaments() {
                                         {tournament.locationNovice}
                                     </h2>
                                 </div>
+                                <h2 className='text-black text-lg font-bold py-2'>
+                                    {
+                                    /* instance of checks if the variable is a Date object and 
+                                    isNaN checks if the value is a valid number (checks if date is an invalid date*/
+                                    }
+                                    {(tournament.submitDate instanceof Date && !isNaN(tournament.submitDate?.getTime())) ? ("Sign up by " + tournament.submitDate.toDateString())  : ""}
+                                </h2>
                             </div>
                         </div>
                     ))}
