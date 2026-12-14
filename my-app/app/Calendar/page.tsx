@@ -72,13 +72,15 @@ export default function Calendar() {
                     </div>
                     <div className="mt-5 w-full h-full text-black">
                           {InfoData.length > 0 ? (InfoData.map((Info, index) => (
-                            <div className="bg-white rounded-4xl p-4 shadow-lg my-4 drop-shadow-[0_10px_5px_rgba(50,50,50,.3)] text-black">
-                              <div className="text-3xl m-2 font-bold">
-                                {Info.title}
-                              </div>  
-                              <div className="text-md text-black p-2">
-                                {Info.text}
-                              </div>
+                            <div 
+                                key={index}
+                                className="bg-white rounded-4xl p-4 shadow-lg my-4 drop-shadow-[0_10px_5px_rgba(50,50,50,.3)] text-black">
+                                    <div className="text-3xl m-2 font-bold">
+                                        {Info.title}
+                                    </div>  
+                                    <div className="text-md text-black p-2">
+                                        {Info.text}
+                                    </div>
                             </div>
                           ))) : (
                             <div className="w-full h-full flex items-center justify-center">

@@ -13,6 +13,10 @@
   .navBarItem {
     @apply font-extrabold p-2 hover:bg-gray-200/70 text-lg w-1/8 hover:shadow-2xl text-green-500 rounded-4xl transition-all duration-1000 flex justify-center items-center
   }
+  .scrollButton {
+    @apply bg-gray-100 hover:bg-gray-400/30 transition-all duration-400 w-full h-1/2 shadow-lg text-black rounded-4xl m-2
+  }
+
 }
 
 :root {

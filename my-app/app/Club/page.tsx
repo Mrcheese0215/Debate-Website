@@ -35,13 +35,13 @@ const OfficerData: OfficerConstraints[] = [
         image: '/Thinking.png'
     },
     {
-        role: 'Secretary Somethin',
-        name: 'Brandon 2',
+        role: 'Secretary',
+        name: 'Paxton Jensen',
         image: '/Thinking.png'
     },
     {
         role: 'Historian',
-        name: 'Brandon 3',
+        name: 'Blake Laney',
         image: '/Thinking.png'
     }
 ]
@@ -66,12 +66,12 @@ export default function Club() {
         });
     }
 
-    function ScrollToTeamSlide() {
+    {/*function ScrollToTeamSlide() {
         TeamSlideRef.current?.scrollIntoView({
             behavior: "smooth",
             block: "center"
         });
-    }
+    }*/}
 
     function ScrollToRulesSlide() {
         RulesSlideRef.current?.scrollIntoView({
@@ -81,139 +81,101 @@ export default function Club() {
     }
 
     return(
-        <div className="bg-white w-screen h-screen">
-            <aside className="fixed bg-radial from-white to-gray-300 w-1/8 h-screen pt-20">
-                Contents
+        <div className="bg-white w-screen h-full">
+            <div className="absolute bg-white left-1/4 w-1/2 h-1/4 pt-22 flex items-center justify-between">
                 <button
-                    className="bg-transparent hover:bg-gray-400/30 transition-all duration-400 w-full h-20 shadow-lg text-black"
+                    className="scrollButton"
                     onClick={ScrollToCoachSlide}
                 >
                     Coach
                 </button>
                 <button
-                    className="bg-transparent hover:bg-gray-400/30 transition-all duration-400 w-full h-20 shadow-lg text-black"
+                    className="scrollButton"
                     onClick={ScrollToLeadershipSlide}
                 >
                     Leadership
                 </button>
-                <button
-                    className="bg-transparent hover:bg-gray-400/30 transition-all duration-400 w-full h-20 shadow-lg text-black"
+                {/*<button
+                    className="scrollButton"
                     onClick={ScrollToTeamSlide}
                 >
                     Team
-                </button>
+                </button>*/}
                 <button
-                    className="bg-transparent hover:bg-gray-400/30 transition-all duration-400 w-full h-20 shadow-lg text-black"
+                    className="scrollButton"
                     onClick={ScrollToRulesSlide}
                 >
                     Rules
                 </button>
-            </aside>
-            <main className="absolute left-1/8 pt-20 w-7/8 h-full">
-                <div className="bg-radial from-gray-100 to-green-100 w-full h-7/8 text-black"
+            </div>
+            <main className="bg-white w-full h-full pt-50 px-5">
+                <div className="bg-gray-100 w-full h-full text-black rounded-4xl drop-shadow-[0_10px_10px_rgba(50,50,50,.5)] p-4"
                     ref={CoachSlideRef}
                 >
-                    <div className="text-black w-full h-1/6 flex justify-center items-center">
-                        <h1 className="text-4xl font-bold mt-10">
-                            Our Coaches
+                    <div className="text-green-500 w-full h-1/8 flex justify-center items-center">
+                        <h1 className="text-4xl font-bold mt-2">
+                            Our Coach
                         </h1>
                     </div>
-                    <div className="w-full h-5/6 flex justify-around items-center">
-                        <div className="flex items-center justify-center w-1/2 h-full p-10">
-                            <div className="bg-gray-100 w-full h-full rounded-4xl shadow-2xl">
-                                <h2 className="text-3xl m-5 font-bold flex justify-center px-10">
-                                    Ms. Waterman
-                                </h2>
-                                <div className="flex justify-center h-1/2 w-full overflow-hidden">
-                                    <div className="border-4 rounded-4xl flex justify-center items-center">
+                    <div className="w-full h-full bg-white rounded-4xl drop-shadow-[0_10px_10px_rgba(50,50,50,.5)]">
+                        <h2 className="text-3xl m-5 font-bold flex justify-center px-10 pt-5">
+                            Ms. Waterman
+                        </h2>
+                            <div className="rounded-4xl flex items-center justify-center gap-0 pb-10">
+                                <div className="flex justify-center h-full w-1/3 overflow-hidden">
+                                    <div className="rounded-4xl flex justify-center items-center">
                                         <Image
                                             src="/Thinking.png"
                                             alt="Ms Waterman Photo"
                                             width={400}
                                             height={400}
-                                            className="h-full w-full"
+                                            className="h-full w-full rounded-2xl"
                                         />
                                     </div>
                                 </div>
-                                <div className="">
-                                    <p className="m-5 font-bold text-2xl">
-                                        Email: {""}
-                                        <a
-                                            href="watermansomethin@gmail.com"
-                                            className="text-blue-400 font-medium"
-                                        >
-                                            watermansomethin@gmail.com
-                                        </a>
-                                    </p>
-                                    <h4 className="flex m-5 font-bold text-2xl">
-                                        Room Number: {""}
-                                        <p
-                                            className="text-blue-400 ml-1 font-medium"
-                                        >
-                                            number here
+                                <div className="flex justify-center w-1/3">
+                                    <div>
+                                        <p className="m-5 font-bold text-2xl flex justify-center">
+                                            Email: {""}
+                                            <a
+                                                href="watermansomethin@gmail.com"
+                                                className="text-blue-400 font-medium"
+                                            >
+                                                katie.waterman@gmail.com
+                                            </a>
                                         </p>
-                                    </h4>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="flex items-center justify-center w-1/2 h-full p-10">
-                            <div className="bg-linear-to-t from-green-200 to-green-500 w-full h-full rounded-4xl shadow-2xl">
-                                <h2 className="text-3xl m-5 font-bold flex justify-center px-10">
-                                    Burky
-                                </h2>
-                                <div className="flex justify-center h-1/2 w-full overflow-hidden">
-                                    <div className="border-4 rounded-4xl flex justify-center items-center">
-                                        <Image
-                                            src="/Thinking.png"
-                                            alt="Ms Waterman Photo"
-                                            width={400}
-                                            height={400}
-                                            className="h-full w-full"
-                                        />
+                                        <h4 className="flex m-5 font-bold text-2xl">
+                                            Room Number: {""}
+                                            <p
+                                                className="text-blue-400 ml-1 font-medium"
+                                            >
+                                                number here
+                                            </p>
+                                        </h4>
                                     </div>
                                 </div>
-                                <div className="">
-                                    <p className="m-5 font-bold text-2xl">
-                                        Email: {""}
-                                        <a
-                                            href="watermansomethin@gmail.com"
-                                            className="text-blue-400 font-medium"
-                                        >
-                                            watermansomethin@gmail.com
-                                        </a>
-                                    </p>
-                                    <h4 className="flex m-5 font-bold text-2xl">
-                                        Room Number: {""}
-                                        <p
-                                            className="text-blue-400 ml-1 font-medium"
-                                        >
-                                            Does he have one?
-                                        </p>
-                                    </h4>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>
-                <div className="bg-white w-full h-5/6 text-black"
+                <div className="bg-gray-100 w-full h-5/6 text-black mt-10 rounded-4xl drop-shadow-[0_10px_10px_rgba(50,50,50,.5)]"
                     ref={LeadershipSlideRef}
                 >
-                    <div className="text-black w-full h-1/6 flex justify-center items-center">
+                    <div className="text-green-500 w-full h-1/6 flex justify-center items-center">
                         <h1 className="text-4xl font-bold mt-10">
                             Our Student Officers
                         </h1>
                     </div>
                     <div className="w-full h-5/6 flex justify-around items-center">
                         {OfficerData.map((role, index) => (
-                            <div className="flex items-center justify-center w-1/4 h-full p-10"
+                            <div className="flex items-center justify-center w-1/4 h-full py-5 px-4"
                                 key={index}
                             >
-                                <div className="bg-linear-to-t from-green-200 to-green-500 w-full h-full rounded-4xl shadow-2xl">
+                                <div className="bg-linear-to-t bg-white w-full h-[60vh] rounded-4xl drop-shadow-[0_10px_10px_rgba(50,50,50,.5)]">
                                     <h2 className="h-1/6 text-3xl m-5 font-bold flex justify-center text-center items-center px-10">
                                         {role.role}
                                     </h2>
                                     <div className="flex justify-center h-1/2 w-full overflow-hidden">
-                                        <div className="border-4 rounded-4xl flex justify-center items-center">
+                                        <div className="rounded-4xl flex justify-center items-center">
                                             <Image
                                                 src={role.image}
                                                 alt={role.name}
@@ -223,7 +185,7 @@ export default function Club() {
                                             />
                                         </div>
                                     </div>
-                                    <h2 className="flex justify-center items-center h-1/4 text-3xl font-bold">
+                                    <h2 className="flex justify-center items-center h-1/4 text-3xl font-bold my-5">
                                         {role.name}
                                     </h2>
                                 </div>
@@ -231,15 +193,19 @@ export default function Club() {
                         ))}
                     </div>
                 </div>
-                <div className="bg-gray-100 w-full h-1/2 text-black"
+                {/*<div className="bg-gray-100 w-full h-1/2 text-black"
                     ref={TeamSlideRef}
                 >
                     Team
-                </div>
-                <div className="bg-white w-full h-1/2 text-black"
+                </div>*/}
+                <div className="bg-gray-100 w-full h-full text-black rounded-4xl drop-shadow-[0_10px_10px_rgba(50,50,50,.5)] mt-10 mb-10 p-10"
                     ref={RulesSlideRef}
                 >
-                    Rules
+                    <h1 className="text-green-500 font-extrabold text-3xl">
+                        Club Rules
+                    </h1>
+                    <div className="w-full h-[50vh] bg-white rounded-4xl mt-4 drop-shadow-[0_10px_10px_rgba(50,50,50,.5)]">
+                    </div>
                 </div>
             </main>
         </div>
