@@ -77,16 +77,16 @@ export default function Tournaments() {
     return (
         <div className="bg-white w-screen h-full pt-20">
             <div className='flex justify-center items-center'>
-                <h1 className="text-black text-6xl">
-                        Tournaments
+                <h1 className="text-green-600 font-extrabold text-6xl">
+                    Tournaments
                 </h1>
             </div>
             <div className='w-full h-[75vh] bg-white flex justify-center p-10'>
-                <div className="bg-green-100 h-full w-full rounded-4xl border-2 border-black overflow-y-scroll p-6">
+                <div className="bg-gray-100 h-full w-full rounded-4xl overflow-y-scroll p-6 drop-shadow-[0_10px_5px_rgba(50,50,50,.5)]">
                     {tournamentData.map((tournament, index) => (
                         <div
                             key={index}
-                            className="w-full bg-gray-200 rounded-2xl p-2 m-2 shadow-lg"
+                            className="w-full bg-white rounded-2xl p-2 m-2 shadow-lg"
                         >
                             <div className='flex items-center ml-2 h-6 mt-1'>
                                 <h2 className='text-black text-lg font-bold'>
@@ -138,14 +138,17 @@ export default function Tournaments() {
                     ))}
                 </div>
             </div>
-            <div className="w-full h-full p-6 flex items-center justify-center">
+            <div className="text-green-600 mx-10 mb-4 text-2xl font-bold">
+                Sign Up Form
+            </div>
+            <div className="w-full h-full px-10 flex items-center justify-center">
                 <iframe
                     src="https://docs.google.com/forms/d/e/1FAIpQLSefJw0S8uqgKPT5v_-HKKg9MI3QzPNRnP9dZ9PBWXYPXHNYmA/viewform?usp=send_form&usp=embed_facebook"
                     style={{
                         width: "100%",
                         height: "100vh", 
                     }}
-                    className="w-full h-auto border-2 border-black rounded-xl shadow-md"
+                    className="w-full h-auto rounded-xl drop-shadow-[0_10px_5px_rgba(50,50,50,.5)]"
                     title="Staley Tournament Form"
                 >
 

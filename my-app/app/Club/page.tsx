@@ -9,6 +9,20 @@ interface OfficerConstraints {
     image: string
 }
 
+interface CoachConstraints {
+    name: string,
+    contact: string,
+    image: string
+}
+
+const CoachData: CoachConstraints[] = [
+    {
+        name: "Mrs. Waterman",
+        contact: "katie.waterman@nkcschools.org",
+        image: "/Thinking.png"
+    }
+]
+
 const OfficerData: OfficerConstraints[] = [
     {
         role: 'President',
@@ -106,7 +120,7 @@ export default function Club() {
                     </div>
                     <div className="w-full h-5/6 flex justify-around items-center">
                         <div className="flex items-center justify-center w-1/2 h-full p-10">
-                            <div className="bg-linear-to-t from-green-200 to-green-500 w-full h-full rounded-4xl shadow-2xl">
+                            <div className="bg-gray-100 w-full h-full rounded-4xl shadow-2xl">
                                 <h2 className="text-3xl m-5 font-bold flex justify-center px-10">
                                     Ms. Waterman
                                 </h2>

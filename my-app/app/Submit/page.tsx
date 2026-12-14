@@ -4,7 +4,7 @@ import React, { TextareaHTMLAttributes } from 'react';
 import { collection, addDoc, query, where, getDocs, DocumentData } from '@firebase/firestore';
 import { db } from '@/firebase';
 
-import { InfoData } from '@/app/page'
+import { InfoData } from '@/app/Calendar/page'
 
 interface tournamentSubmit {
     startDate: string;
