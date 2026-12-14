@@ -19,7 +19,7 @@ const CoachData: CoachConstraints[] = [
     {
         name: "Mrs. Waterman",
         contact: "katie.waterman@nkcschools.org",
-        image: "/Thinking.png"
+        image: "/Blank.png"
     }
 ]
 
@@ -27,22 +27,22 @@ const OfficerData: OfficerConstraints[] = [
     {
         role: 'President',
         name: 'Brandon',
-        image: '/Thinking.png'
+        image: '/Blank.png'
     },
     {
         role: 'Vice President',
         name: 'Austin',
-        image: '/Thinking.png'
+        image: '/Blank.png'
     },
     {
         role: 'Secretary',
         name: 'Paxton Jensen',
-        image: '/Thinking.png'
+        image: '/Blank.png'
     },
     {
         role: 'Historian',
         name: 'Blake Laney',
-        image: '/Thinking.png'
+        image: '/Blank.png'
     }
 ]
 
@@ -125,7 +125,7 @@ export default function Club() {
                                 <div className="flex justify-center h-full w-1/3 overflow-hidden">
                                     <div className="rounded-4xl flex justify-center items-center">
                                         <Image
-                                            src="/Thinking.png"
+                                            src="/Blank.png"
                                             alt="Ms Waterman Photo"
                                             width={400}
                                             height={400}

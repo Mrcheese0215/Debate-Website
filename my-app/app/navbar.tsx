@@ -34,12 +34,12 @@ const Navbar = () => {
                 >
                     Tournaments
                 </Link>
-                <Link 
+                {/*<Link 
                     href="/EventInfo"
                     className="navBarItem"
                 >
                     Event Info
-                </Link>
+                </Link>*/}
             </div>
         </div>
     )
