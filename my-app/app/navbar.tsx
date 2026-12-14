@@ -12,22 +12,34 @@ const Navbar = () => {
             <div className="w-full h-full bg-gray-400/50 shadow-lg text-black rounded-lg flex items-center flex-row justify-around">
                 <Link 
                     href="/"   
-                    className=""
+                    className="navBarItem"
                 >
                     Home
                 </Link>
-                <Link href="/Club">
+                <Link 
+                    href="/Club"
+                    className="navBarItem"
+                >
                     Our Club/Rules
                 </Link>
-                <Link href="/Calendar">
+                <Link 
+                    href="/Calendar"
+                    className="navBarItem"
+                >
                     Calendar
                 </Link>
-                <div>
+                <Link 
+                    href="/Tournaments"
+                    className="navBarItem"
+                >
                     Tournaments
-                </div>
-                <div>
+                </Link>
+                <Link 
+                    href="/EventInfo"
+                    className="navBarItem"
+                >
                     Event Info
-                </div>
+                </Link>
             </div>
         </div>
     )
