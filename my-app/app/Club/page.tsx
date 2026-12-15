@@ -1,5 +1,5 @@
-
-'use client';import { ScrollBehavior } from "next/dist/client/components/router-reducer/router-reducer-types";
+'use client';
+import { ScrollBehavior } from "next/dist/client/components/router-reducer/router-reducer-types";
 import {useRef} from "react";
 import Image from "next/image"
 
@@ -141,7 +141,7 @@ export default function Club() {
                                                 href="watermansomethin@gmail.com"
                                                 className="text-blue-400 font-medium"
                                             >
-                                                katie.waterman@gmail.com
+                                                Katie.waterman@nkcschools.org
                                             </a>
                                         </p>
                                         <h4 className="flex m-5 font-bold text-2xl">
@@ -149,7 +149,7 @@ export default function Club() {
                                             <p
                                                 className="text-blue-400 ml-1 font-medium"
                                             >
-                                                number here
+                                                CR 106
                                             </p>
                                         </h4>
                                     </div>
